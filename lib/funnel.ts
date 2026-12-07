@@ -10,6 +10,7 @@ import {
   LEAD_SOURCE,
   META_PIXEL_ID,
 } from "./config";
+import { PHONE_MAX_DIGITS, isValidBrPhone } from "./phone";
 import { isQualified } from "./qualification";
 import type { Answers, StepId } from "./steps";
 
@@ -39,7 +40,7 @@ export function validateStep(id: StepId, data: Answers): string | null {
     case "nome":
       return data.nome.trim().length > 1 ? null : "Digite seu nome completo.";
     case "whatsapp":
-      return data.whatsapp.length >= 10 ? null : "Digite um WhatsApp válido com DDD.";
+      return isValidBrPhone(data.whatsapp) ? null : "Digite um WhatsApp válido com DDD.";
     case "areaAtuacao":
       return data.areaAtuacao !== "" ? null : "Selecione uma opção.";
     case "quantidadeAdvogados":
@@ -53,7 +54,7 @@ export function validateStep(id: StepId, data: Answers): string | null {
 
 // O WhatsApp é guardado (e enviado) só com dígitos; a máscara é só visual.
 export function toPhoneValue(input: string): string {
-  return input.replace(/\D/g, "").slice(0, 11);
+  return input.replace(/\D/g, "").slice(0, PHONE_MAX_DIGITS);
 }
 export function toPhoneDisplay(digits: string): string {
   const ddd = digits.slice(0, 2);
