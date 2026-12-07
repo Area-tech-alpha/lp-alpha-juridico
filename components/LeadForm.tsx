@@ -104,14 +104,20 @@ export function LeadForm() {
                 <input
                   id={step.id}
                   type="tel"
-                  inputMode="numeric"
+                  inputMode="tel"
                   placeholder={step.placeholder}
-                  autoComplete={step.autoComplete}
+                  autoComplete="tel"
+                  maxLength={15}
                   required
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? errorId : undefined}
                   value={toPhoneDisplay(answers[step.id])}
                   onChange={(e) => updateAnswer(step.id, toPhoneValue(e.target.value))}
+                  onBlur={() => {
+                    if (!answers[step.id]) return;
+                    const err = validateStep(step.id, answers);
+                    if (err) setErrors((prev) => ({ ...prev, [step.id]: err }));
+                  }}
                 />
               </div>
             ) : (
